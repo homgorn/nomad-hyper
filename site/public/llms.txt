@@ -1,0 +1,7 @@
+# NOMAD Hyper
+
+> NOMAD Hyper — Offline Knowledge & AI Server. Apache-2.0, self-hosted, air-gapped: local LLM chat, Kiwix libraries, maps, LoRa mesh, IoT and Unsloth LoRA training on hardware you own. No telemetry, no account, no internet in runtime.
+
+- [English overview](https://nomad-hyper.r00m.ru/llms/en.md): capabilities, measured facts, getting started, FAQ.
+- [Русский обзор](https://nomad-hyper.r00m.ru/llms/ru.md): возможности, проверенные факты, запуск, вопросы.
+- [Repository](https://github.com/homgorn/nomad-hyper): source, specs, wiki.

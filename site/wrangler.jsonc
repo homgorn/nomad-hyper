@@ -1,0 +1,9 @@
+{
+  "name": "nomad-hyper-site",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

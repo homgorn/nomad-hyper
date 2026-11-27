@@ -158,6 +158,18 @@
       "updated": "2026-11-11"
     },
     {
+      "id": "project-site",
+      "file": "wiki\\project-site.md",
+      "summary": "The public NOMAD Hyper website: Astro static site in site/, EN/RU answer-first pages, Cloudflare Workers deployment at nomad-hyper.r00m.ru.",
+      "tags": [
+        "site",
+        "cloudflare",
+        "astro",
+        "seo"
+      ],
+      "updated": "2026-11-27"
+    },
+    {
       "id": "research-agents-2026",
       "file": "wiki\\research-agents-2026.md",
       "summary": "Five parallel agent reports: emergency sources (80+), AI models, comms (MeshCore/Reticulum/SDR), medical (Hikma/MenSung), power/IoT (MPPT/BMS/HA). All under brain/research/agents-2026/.",

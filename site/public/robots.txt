@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Sitemap: https://nomad-hyper.r00m.ru/sitemap-index.xml
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /

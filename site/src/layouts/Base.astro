@@ -1,0 +1,66 @@
+---
+import '../styles/global.css'
+interface Props {
+  title: string
+  description: string
+  lang: 'en' | 'ru'
+  path: string
+}
+const { title, description, lang, path } = Astro.props
+const canonical = new URL(path, Astro.site).toString()
+const en = lang === 'en'
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${Astro.site}#org`, name: 'NOMAD Hyper', url: Astro.site?.toString(), sameAs: ['https://github.com/homgorn/nomad-hyper'] },
+    { '@type': 'WebSite', '@id': `${Astro.site}#site`, name: 'NOMAD Hyper', url: Astro.site?.toString(), inLanguage: lang, publisher: { '@id': `${Astro.site}#org` } },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: lang, isPartOf: { '@id': `${Astro.site}#site` } },
+  ],
+}
+const nav = en
+  ? [['#capabilities','Capabilities'],['#how','How it works'],['#facts','Facts'],['#roadmap','Roadmap'],['#pricing','Get it'],['#faq','FAQ']]
+  : [['#capabilities','Возможности'],['#how','Как это работает'],['#facts','Факты'],['#roadmap','Роадмап'],['#pricing','Как получить'],['#faq','Вопросы']]
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site).toString()} />
+    <link rel="alternate" hreflang="ru" href={new URL('/ru/', Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).toString()} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/markdown" href={en ? '/llms/en.md' : '/llms/ru.md'} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{en ? 'Skip to content' : 'К содержимому'}</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href={en ? '/' : '/ru/'}><span class="brand__mark" aria-hidden="true"></span>NOMAD Hyper</a>
+        <nav class="nav" aria-label={en ? 'Main navigation' : 'Основная навигация'} set:html={nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}></nav>
+        <span class="lang-switch"><a href="/" aria-current={en ? 'page' : undefined}>EN</a><a href="/ru/" aria-current={!en ? 'page' : undefined}>RU</a></span>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <a class="brand" href={en ? '/' : '/ru/'}><span class="brand__mark" aria-hidden="true"></span>NOMAD Hyper</a>
+          <p>{en ? 'Offline-first knowledge and education server. Apache-2.0.' : 'Офлайн-сервер знаний и образования. Apache-2.0.'}</p>
+        </div>
+        <div><h3>{en ? 'Project' : 'Проект'}</h3><ul><li><a href="https://github.com/homgorn/nomad-hyper">GitHub</a></li><li><a href="/llms.txt">llms.txt</a></li><li><a href="/sitemap-index.xml">Sitemap</a></li></ul></div>
+        <div><h3>{en ? 'Capabilities' : 'Возможности'}</h3><ul><li>{en ? 'AI agents' : 'AI-агенты'}</li><li>IoT / LoRa / SDR</li><li>Unsloth LoRA</li><li>{en ? 'Multi-location' : 'Мультилокации'}</li></ul></div>
+        <div><h3>{en ? 'Docs' : 'Документы'}</h3><ul><li><a href="/llms/en.md">EN markdown</a></li><li><a href="/llms/ru.md">RU markdown</a></li><li><a href="https://github.com/homgorn/nomad-hyper/blob/main/TODO.md">TODO</a></li></ul></div>
+      </div>
+    </footer>
+  </body>
+</html>

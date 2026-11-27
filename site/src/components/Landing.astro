@@ -1,0 +1,165 @@
+---
+interface Props { lang: 'en' | 'ru' }
+const { lang } = Astro.props
+const en = lang === 'en'
+const t = en ? {
+  heroTitle: 'Knowledge that never goes offline',
+  heroAnswer: 'NOMAD Hyper is an Apache-2.0 offline-first knowledge and education server: local AI, Wikipedia, maps, courses, IoT, LoRa, SDR and solar power on hardware you own.',
+  heroSub: 'Fork of Project NOMAD v1.35.1. No telemetry, no account, no internet in runtime. Manage everything from a browser Command Center.',
+  start: 'Get started', roadmap: 'See roadmap',
+  trust: 'Built on open standards and proven offline tools',
+  capTitle: 'One box. Every survival-critical capability.',
+  capSub: 'Containerized services are orchestrated by a single Command Center; optional profiles let you run only what your hardware can afford.',
+  cap: [
+    ['AI agents', 'Claude Agent SDK orchestrator with domain skills: medical, survival, repair, navigation, comms.'],
+    ['Qwen3.5 / 3.6 / 3.8', 'Local multimodal models through Ollama; embeddings in Qdrant; Unsloth LoRA training with an OpenAI-compatible endpoint.'],
+    ['Information library', 'Offline Wikipedia, medical references, ebooks and manuals through Kiwix; survival sources collected from public-domain documents.'],
+    ['IoT & power', 'ESP32 sensors, MQTT, Home Assistant, Grafana. LiFePO4 + MPPT and a battery-aware survival mode.'],
+    ['Communications', 'Meshtastic and MeshCore LoRa mesh, RTL-SDR, Starlink Mini, Garmin inReach, Matrix chat and ntfy alerts.'],
+    ['Multi-location', 'Select one or more regions; content, map data and LoRa frequency follow your selection.'],
+  ],
+  factsTitle: 'Measured from the repository, not from marketing',
+  factsSub: 'These numbers were produced by the project files on 2026-11-27.',
+  facts: [['49','container services in docker-compose.v2.yml'],['10','UI locales with key-parity checks'],['14','curated locations in the catalog'],['19','LLM wiki topics + SQLite DB']],
+  stepsTitle: 'Find the gap. Fill the gap. Verify the result.',
+  stepsSub: 'Spec-driven development: every capability is a proposal, a spec delta, a design and tasks before implementation.',
+  steps: [
+    ['Propose','A change folder describes why the work exists and what visibly changes.'],
+    ['Specify','Behavior contracts with WHEN/THEN scenarios become the source of truth.'],
+    ['Implement','Small chunks, one concern per commit; validation gates after each.'],
+    ['Archive','The delta merges into main specs and the change moves to history.'],
+  ],
+  greenTitle: 'Offline does not mean isolated',
+  greenSub: 'Deploy the same stack on a single board, a LAN cluster, or field nodes connected by LoRa when the cable is gone.',
+  oneTitle: 'One fix, from zero to a working node',
+  oneSub: 'Copy the compose template, fill the .env from the example, choose the profiles you need, and open the Command Center.',
+  followTitle: 'Every layer is inspectable',
+  followSub: 'Logs, health checks, OpenAPI, wiki indexes and a SQLite knowledge base are part of the repository.',
+  askTitle: 'Ask the stack how it is doing',
+  askSub: 'Health checker, ntfy channels, Grafana dashboards and benchmark scores expose real measurements instead of guesses.',
+  numbersTitle: 'Numbers you can check',
+  numbers: [['6/6','location unit tests passing'],['5/5','OpenSpec specs validated'],['Apache-2.0','license, commercial use allowed'],['0','built-in telemetry']],
+  teamsTitle: 'Built for teams that know first',
+  teamsSub: 'Field medics, search-and-rescue, off-grid classrooms and homelab operators maintain the same vocabulary in the wiki and the code.',
+  accessTitle: 'Get it. No license key.',
+  accessSub: 'The project is open source. Choose the depth you need.',
+  tiers: [
+    ['Self-host','Free','Clone the repo, run docker compose with the profiles you need.'],
+    ['Community','Free','Read the wiki, open issues, send translations and domain skills.'],
+    ['Custom deployment','Contact','Field clinics, classrooms and SAR teams need hardware-specific guidance.'],
+  ],
+  faqTitle: 'Questions, answered directly',
+  faq: [
+    ['Does it need internet?','Only for the initial install and content downloads. Runtime is offline and there is no telemetry.'],
+    ['Does it work on Raspberry Pi?','The upstream is x86-64; ARM64 is on the roadmap. Edge nodes run small Qwen models and Needle 2 today.'],
+    ['Is there authentication?','No. NOMAD is designed for trusted LANs; use network controls and do not expose it directly to the internet.'],
+    ['Can I train my own model?','Yes. Unsloth Desktop training backend and a FastAPI training API are included; QLoRA fits a 4GB GPU.'],
+  ],
+  ctaTitle: 'Your knowledge should survive the outage',
+  ctaSub: 'Read the specs, clone the repository, and bring the stack online before you need it.',
+  ctaBtn: 'Open the repository',
+} : {
+  heroTitle: 'Знания, которые не уходят офлайн',
+  heroAnswer: 'NOMAD Hyper — офлайн-сервер знаний и образования под Apache-2.0: локальный AI, Википедия, карты, курсы, IoT, LoRa, SDR и солнечная энергия на твоём железе.',
+  heroSub: 'Форк Project NOMAD v1.35.1. Без телеметрии, без аккаунта, без интернета в работе. Управление — через браузерный Command Center.',
+  start: 'Начать', roadmap: 'Роадмап',
+  trust: 'Построено на открытых стандартах и проверенных офлайн-инструментах',
+  capTitle: 'Один ящик. Всё-critical возможности.',
+  capSub: 'Контейнеры управляются одним Command Center; профили позволяют запускать только то, что потянет твоё железо.',
+  cap: [
+    ['AI-агенты', 'Оркестратор на Claude Agent SDK и доменные навыки: медицина, выживание, ремонт, навигация, связь.'],
+    ['Qwen3.5 / 3.6 / 3.8', 'Локальные мультимодальные модели через Ollama, эмбеддинги в Qdrant, обучение LoRA через Unsloth.'],
+    ['Библиотека знаний', 'Офлайн-Википедия, медсправочники, книги и мануалы через Kiwix; источники выживания из общественного достояния.'],
+    ['IoT и питание', 'Датчики ESP32, MQTT, Home Assistant, Grafana. LiFePO4 + MPPT и режим выживания при низком заряде.'],
+    ['Связь', 'LoRa-сети Meshtastic и MeshCore, RTL-SDR, Starlink Mini, Garmin inReach, Matrix и ntfy.'],
+    ['Мультилокации', 'Выбери один или несколько регионов — контент, карты и частота LoRa следуют за выбором.'],
+  ],
+  factsTitle: 'Измерено в репозитории, не в маркетинге',
+  factsSub: 'Эти числа получены из файлов проекта 27.11.2026.',
+  facts: [['49','сервисов в docker-compose.v2.yml'],['10','локалей с проверкой ключей'],['14','локаций в каталоге'],['19','топиков LLM вики + SQLite БД']],
+  stepsTitle: 'Нашёл пробел. Закрыл пробел. Проверил.',
+  stepsSub: 'Spec-driven development: каждая возможность — proposal, spec delta, дизайн и задачи до реализации.',
+  steps: [
+    ['Предложение','Папка change объясняет, зачем работа и что видимо меняется.'],
+    ['Спека','Контракты поведения с WHEN/THEN становятся источником истины.'],
+    ['Реализация','Малые чанки, один коммит — одна тема, гейты после каждого.'],
+    ['Архивация','Дельта вливается в основные спеки, change уходит в историю.'],
+  ],
+  greenTitle: 'Офлайн не значит изолированно',
+  greenSub: 'Один стек работает на плате, в LAN-кластере и на полевых узлах, связанных LoRa, когда кабеля нет.',
+  oneTitle: 'Одно исправление — от нуля до рабочего узла',
+  oneSub: 'Скопируй compose, заполни .env по примеру, выбери профили и открой Command Center.',
+  followTitle: 'Каждый слой проверяем',
+  followSub: 'Логи, healthcheck-и, OpenAPI, индексы вики и SQLite БД — часть репозитория.',
+  askTitle: 'Спроси стек, как он себя чувствует',
+  askSub: 'Health-checker, каналы ntfy, дашборды Grafana и бенчмарки дают измерения вместо догадок.',
+  numbersTitle: 'Числа, которые можно проверить',
+  numbers: [['6/6','юнит-тестов локаций проходят'],['5/5','спек OpenSpec валидированы'],['Apache-2.0','лицензия, коммерческое use'],['0','встроенной телеметрии']],
+  teamsTitle: 'Для команд, которые знают первыми',
+  teamsSub: 'Полевые медики, поисково-спасательные службы, офлайн-школы и домашние лаборатории используют один язык в вики и коде.',
+  accessTitle: 'Получи. Без лицензионного ключа.',
+  accessSub: 'Проект открытый. Выбери глубину погружения.',
+  tiers: [
+    ['Самостоятельно','Бесплатно','Клонируй репо, запусти docker compose с нужными профилями.'],
+    ['Сообщество','Бесплатно','Читай вики, открывай issue, присылай переводы и доменные навыки.'],
+    ['Внедрение','Связаться','Полевые клиники, классы и SAR нуждаются в железе под конкретные задачи.'],
+  ],
+  faqTitle: 'Вопросы — прямые ответы',
+  faq: [
+    ['Нужен ли интернет?','Только для первой установки и загрузки контента. Работа офлайн, телеметрии нет.'],
+    ['Работает ли на Raspberry Pi?','Апстрим — x86-64; ARM64 в роадмапе. Полевые узлы уже запускают маленькие Qwen и Needle 2.'],
+    ['Есть ли авторизация?','Нет. NOMAD рассчитан на доверенную LAN; закрывай порты и не публикуй в интернет.'],
+    ['Можно ли обучить свою модель?','Да. Unsloth Desktop и FastAPI training API в комплекте; QLoRA помещается в 4GB GPU.'],
+  ],
+  ctaTitle: 'Твои знания должны пережить отключение',
+  ctaSub: 'Прочитай спеки, клонируй репозиторий и подними стек до того, как он понадобится.',
+  ctaBtn: 'Открыть репозиторий',
+}
+---
+<section class="hero">
+  <div class="container">
+    <div class="hero__intro">
+      <p class="eyebrow">NOMAD Hyper · v2.0 · Apache-2.0</p>
+      <h1>{t.heroTitle}</h1>
+      <p class="hero__answer">{t.heroAnswer}</p>
+      <p class="lead">{t.heroSub}</p>
+      <p><a class="btn btn--primary" href="https://github.com/homgorn/nomad-hyper">{t.start}</a> <a class="btn btn--ghost" href="#roadmap">{t.roadmap}</a></p>
+    </div>
+    <div class="mockup" aria-hidden="true">
+      <div class="mockup__window">
+        <div class="mockup__bar"><span class="mockup__dot"></span><span class="mockup__dot"></span><span class="mockup__dot"></span></div>
+        <div class="mockup__body">
+          <div class="mockup__side"><div class="is-active">Command Center</div><div>AI Chat</div><div>Knowledge Base</div><div>Maps</div><div>Supply Depot</div><div>Benchmark</div><div>Settings</div></div>
+          <div class="mockup__main">
+            <div class="mockup__stats"><div class="mockup__stat"><strong>49</strong><span>services</span></div><div class="mockup__stat"><strong>10</strong><span>locales</span></div><div class="mockup__stat"><strong>0</strong><span>telemetry</span></div></div>
+            <div class="mockup__bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:61%"></i><i style="height:83%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section--tight"><div class="container"><p class="lead" style="text-align:center">{t.trust}</p></div></section>
+<section class="section" id="capabilities"><div class="container">
+  <p class="eyebrow">01 / {en ? 'Capabilities' : 'Возможности'}</p><h2>{t.capTitle}</h2><p class="lead">{t.capSub}</p>
+  <div class="grid grid--3" set:html={t.cap.map(([h, p]) => '<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('')}></div>
+</div></section>
+<section class="section section--muted" id="facts"><div class="container">
+  <p class="eyebrow">02 / {en ? 'Evidence' : 'Доказательства'}</p><h2>{t.factsTitle}</h2><p class="lead">{t.factsSub}</p>
+  <div class="grid grid--4" set:html={t.facts.map(([n, p]) => '<div class="stat"><strong>'+n+'</strong><span>'+p+'</span></div>').join('')}></div>
+</div></section>
+<section class="section section--green" id="how"><div class="container">
+  <p class="eyebrow">03 / SDD</p><h2>{t.stepsTitle}</h2><p class="lead">{t.stepsSub}</p>
+  <div class="grid grid--2" set:html={t.steps.map(([n, p], i) => '<div class="step"><span class="step__num">'+(i+1)+'</span><div><h3>'+n+'</h3><p>'+p+'</p></div></div>').join('')}></div>
+</div></section>
+<section class="section"><div class="container">
+  <h2>{t.greenTitle}</h2><p class="lead">{t.greenSub}</p>
+  <div class="grid grid--3"><article class="card"><h3>{en ? 'Single node' : 'Один узел'}</h3><p>{en ? 'One mini PC with Docker, Ollama and Kiwix.' : 'Один мини-ПК с Docker, Ollama и Kiwix.'}</p></article><article class="card"><h3>LAN</h3><p>{en ? 'Shared Qdrant, model host and Syncthing across nodes.' : 'Общий Qdrant, модель и Syncthing между узлами.'}</p></article><article class="card"><h3>LoRa</h3><p>{en ? 'Meshtastic / MeshCore for field text when LAN is gone.' : 'Meshtastic / MeshCore для текстов в поле без LAN.'}</p></article></div>
+</div></section>
+<section class="section section--muted"><div class="container"><h2>{t.oneTitle}</h2><p class="lead">{t.oneSub}</p><div class="card"><pre><code>git clone https://github.com/homgorn/nomad-hyper.git<br/>cp .env.example .env<br/>docker compose -f docker-compose.v2.yml up -d</code></pre></div></div></section>
+<section class="section"><div class="container"><h2>{t.followTitle}</h2><p class="lead">{t.followSub}</p><div class="grid grid--2"><article class="card"><h3>{en ? 'Knowledge graph' : 'Граф знаний'}</h3><p>{en ? 'Entities, claims and triples in brain/index/ + SQLite.' : 'Сущности, утверждения и триплеты в brain/index/ + SQLite.'}</p></article><article class="card"><h3>OpenAPI</h3><p>{en ? 'Generated API reference and in-app docs.' : 'Генерируемая справка API и документация внутри приложения.'}</p></article></div></div></section>
+<section class="section section--green"><div class="container"><h2>{t.askTitle}</h2><p class="lead">{t.askSub}</p><div class="grid grid--4" set:html={t.numbers.map(([n, p]) => '<div class="stat"><strong>'+n+'</strong><span>'+p+'</span></div>').join('')}></div></div></section>
+<section class="section" id="roadmap"><div class="container"><h2>{t.numbersTitle}</h2><p class="lead">{t.teamsSub}</p><div class="grid grid--2"><article class="card"><h3>{en ? 'Next' : 'Далее'}</h3><p>{en ? 'Frontend selectors, real Unsloth training loop, ARM64, i18n validation pipeline.' : 'Фронтенд-селекторы, реальный цикл обучения Unsloth, ARM64, пайплайн валидации i18n.'}</p></article><article class="card"><h3>{en ? 'In progress' : 'В работе'}</h3><p>{en ? 'Survival content tiers, MeshCore bridge, location-aware RAG.' : 'Наборы контента для выживания, мост MeshCore, RAG по локациям.'}</p></article></div></div></section>
+<section class="section section--muted" id="pricing"><div class="container"><h2>{t.accessTitle}</h2><p class="lead">{t.accessSub}</p><div class="grid grid--3" set:html={t.tiers.map(([h, p, d]) => '<article class="card"><h3>'+h+'</h3><p><strong>'+p+'</strong></p><p>'+d+'</p></article>').join('')}></div></div></section>
+<section class="section faq" id="faq"><div class="container"><h2>{t.faqTitle}</h2><div class="faq" set:html={t.faq.map(([q, a]) => '<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}></div></div></section>
+<section class="section"><div class="container"><div class="cta"><h2>{t.ctaTitle}</h2><p>{t.ctaSub}</p><a class="btn btn--primary" href="https://github.com/homgorn/nomad-hyper">{t.ctaBtn}</a></div></div></section>
