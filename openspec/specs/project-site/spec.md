@@ -1,7 +1,7 @@
 # project-site Specification
 
 ## Purpose
-Public facing documentation and marketing surface for NOMAD Hyper, in English and Russian, served from a Cloudflare Worker with a custom domain.
+TBD - created by archiving change project-site-cloudflare. Update Purpose after archive.
 
 ## Requirements
 
@@ -21,3 +21,7 @@ The site SHALL publish JSON-LD, llms.txt with markdown twins, a sitemap and expl
 
 ### Requirement: Custom domain
 The site SHALL be reachable at https://nomad-hyper.r00m.ru with reciprocal hreflang and self-referencing canonicals.
+
+#### Scenario: SEO tags
+- WHEN a client requests the homepage
+- THEN canonical is self and hreflang entries exist for en, ru and x-default

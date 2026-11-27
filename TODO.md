@@ -1,13 +1,16 @@
 # TODO — NOMAD Hyper
 
 ## Site / GitHub packaging (2026-11-27)
-- [ ] Создать OpenSpec change `project-site-cloudflare` (proposal/design/tasks/spec)
-- [ ] Astro 7 статический сайт в `site/` (EN/RU, i18n routing, SEO/JSON-LD, sitemap, llms.txt)
-- [ ] README.md (EN) + README.ru.md (RU) — полные, answer-first, с фактами и источниками
-- [ ] Добавить GitHub topics репозиторию (gh repo edit --add-topic)
-- [ ] Задеплоить на Cloudflare Workers static assets
-- [ ] Добавить домен (поддомен зоны r00m.ru) + DNS + публичный GET 200
-- [ ] Обновить LLM wiki + БД + INDEX
+- [x] Astro 6 статический сайт в `site/` (EN/RU, i18n routing, SEO/JSON-LD, sitemap, llms.txt)
+- [x] README.md (EN) + README.ru.md (RU) — полные, answer-first, с фактами и источниками
+- [x] Добавить GitHub topics репозиторию (gh repo edit --add-topic) + homepage URL
+- [x] npm run build + astro check — зелёные
+- [x] Deploy на Cloudflare Workers (nomad-hyper-site, версия + deployment 100%)
+- [x] Домен nomad-hyper.r00m.ru (worker custom domain, DNS AAAA 100:: proxied, cert)
+- [x] Публичный GET 200: /, /ru/, /llms.txt, /sitemap-index.xml; JSON-LD 3 nodes, canonical/hreflang
+- [x] Обновить LLM wiki + БД + INDEX
+- [x] Git push
+- [x] Archive OpenSpec change
 
 ## P0 (Критично)
 - [x] Интегрировать источники Survival LLM (WikiMed, MedlinePlus, WikEM, Ready.gov, CDC, military manuals, wikiHow, iFixit, Appropedia, Stack Exchange) в medical/RAG модули

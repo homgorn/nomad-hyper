@@ -23,8 +23,15 @@ updated: 2026-11-27
 - No competitor brand, screenshots, or copied text; the trakkr.ai screenshot was used only as a **layout pattern reference** (section rhythm, not identity). No reference files are stored in the repository.
 - Prices/testimonials not invented — access tiers say Free/Contact.
 
-## Verification (measured)
-- `npm run build`, `npm run check`, public HTTP GET, sitemap and JSON-LD checks — see TODO checkboxes.
+## Verification (measured 2026-11-27)
+- `npm run build` exit 0 (3 pages: /, /ru/, /404.html), `astro check` 0 errors.
+- Cloudflare Worker `nomad-hyper-site`: version `68e6eca9-...`, deployment `a84f4b92-...`, custom domain `nomad-hyper.r00m.ru` (cert `968c1682-...`, proxied DNS `AAAA 100::`).
+- GET / → 200, title "NOMAD Hyper — Offline Knowledge & AI Server | Self-hosted, air-gapped"; GET /ru/ → 200; /llms.txt → 200; /sitemap-index.xml → 200.
+- JSON-LD parses: 3 nodes; canonical self + reciprocal hreflang EN/RU + x-default.
+- GitHub: 17 topics + homepage URL set.
+
+## Deployment note
+Astro 6 (Node 22.23.2 cannot run Astro 7). Tailwind plugin removed — pure CSS tokens. A generated Worker module (`site/worker.generated.mjs`) embeds gzipped dist files and serves them from code; avoids the direct-upload asset API. `make_worker.py` regenerates it after any site change.
 
 ## Open items
-- Deploy + DNS record + public GET (pending).
+- Re-run `make_worker.py` + version/deploy after future site edits (CI pipeline pending).
